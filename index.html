@@ -302,9 +302,158 @@
     font-family:'IBM Plex Mono',monospace;
     line-height:1.6;
   }
+
+  /* ---------- Disclaimer: modal + notice + expandable ---------- */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background: rgba(18,59,54,0.55);
+    display:flex; align-items:center; justify-content:center;
+    z-index:100; padding:20px;
+  }
+  .modal-overlay.hidden{ display:none; }
+  .modal{
+    background:#fff; border-radius:16px; max-width:560px; width:100%;
+    max-height:88vh; overflow-y:auto;
+    padding:26px 28px; box-shadow: 0 12px 40px rgba(18,59,54,0.35);
+  }
+  .modal h2{
+    font-family:'Fraunces',serif; font-weight:700; font-size:22px;
+    margin:0 0 12px; color: var(--teal-deep); letter-spacing:-0.01em;
+  }
+  .modal h3{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:13.5px;
+    margin:16px 0 6px; color: var(--teal-deep);
+  }
+  .modal p, .modal li{
+    font-size:13px; line-height:1.55; color: var(--ink); margin:0 0 8px;
+  }
+  .modal ul{ padding-left:18px; margin:6px 0 10px; }
+  .modal a{ color: var(--teal); }
+  .modal-actions{
+    display:flex; gap:10px; justify-content:flex-end;
+    margin-top:18px; padding-top:14px; border-top:1px solid var(--line);
+  }
+  .modal-actions button{
+    border:none; border-radius:10px; padding:10px 18px;
+    font-family:'Inter',sans-serif; font-weight:700; font-size:13.5px;
+    cursor:pointer;
+  }
+  .btn-primary{ background: var(--teal); color:#fff; }
+  .btn-primary:hover{ background: var(--teal-deep); }
+
+  .notice-bar{
+    background: var(--gold-soft);
+    border:1px solid #E7D19A;
+    border-radius:10px;
+    padding:8px 12px;
+    margin-bottom:14px;
+    font-size:11.5px;
+    color:#6B5320;
+    font-family:'IBM Plex Mono',monospace;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;
+  }
+  .notice-bar button{
+    background:none; border:none; color:#6B5320; text-decoration:underline;
+    cursor:pointer; font-family:inherit; font-size:inherit; padding:0;
+  }
+  .notice-bar button:hover{ color: var(--teal-deep); }
+
+  details.legal{
+    margin-top:14px; font-size:11.5px; color: var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+  }
+  details.legal summary{ cursor:pointer; color: var(--teal); font-weight:600; }
+  details.legal summary::-webkit-details-marker{ display:none; }
+  details.legal h4{
+    font-family:'Inter',sans-serif; font-size:12.5px; color: var(--teal-deep);
+    margin:14px 0 4px;
+  }
+  details.legal p, details.legal li{
+    font-size:11.5px; line-height:1.6; margin:0 0 6px;
+  }
+  details.legal ul{ padding-left:16px; margin:4px 0 8px; }
+  details.legal a{ color: var(--teal); }
+
+  /* ---------- Tool-use UI: booking + emergency cards ---------- */
+  .msg.tool-status{
+    align-self:flex-start; background:transparent;
+    color: var(--ink-soft); font-family:'IBM Plex Mono',monospace;
+    font-size:11px; padding:2px 6px; max-width:none;
+    opacity:0.8;
+  }
+  .msg.tool-status::before{ content:"🔧 "; }
+
+  .card-emergency, .card-booking{
+    align-self:flex-start; max-width:92%;
+    padding:14px 16px; border-radius:14px;
+    font-size:13px; line-height:1.55;
+    display:block;
+  }
+
+  .card-emergency{
+    background:#FEE4E1; border:1px solid #E1614A; color:#6B1E13;
+  }
+  .card-emergency h4{
+    margin:0 0 10px; font-family:'Fraunces',serif;
+    font-size:15px; color:#C0392B;
+  }
+  .vet-item{
+    background:white; padding:8px 10px; border-radius:8px; margin-bottom:6px;
+  }
+  .vet-name{ font-weight:700; color:#6B1E13; font-size:13px; }
+  .vet-meta{
+    font-size:11px; color:#6B1E13; opacity:0.75;
+    font-family:'IBM Plex Mono',monospace; margin:2px 0;
+  }
+  .vet-actions{ display:flex; gap:6px; margin-top:5px; flex-wrap:wrap; }
+  .vet-actions a{
+    color:#C0392B; text-decoration:none; font-size:11px; font-weight:600;
+    background:white; padding:3px 8px; border-radius:6px;
+    border:1px solid #E1614A;
+  }
+  .vet-actions a:hover{ background:#FEE4E1; }
+
+  .card-booking{
+    background:#E8F5E8; border:1px solid #2E9E6B; color:#1B5732;
+  }
+  .card-booking h4{
+    margin:0 0 8px; font-family:'Fraunces',serif;
+    font-size:15px; color:#1B5732;
+  }
+  .booking-row{
+    display:grid; grid-template-columns:80px 1fr; gap:6px;
+    padding:2px 0; font-size:12.5px;
+  }
+  .booking-row .label{
+    font-family:'IBM Plex Mono',monospace;
+    color:#4B7A5A; font-size:11px; text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .booking-actions{ margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; }
+  .booking-actions a{
+    color:#1B5732; text-decoration:none; font-size:11.5px; font-weight:600;
+    background:white; padding:4px 10px; border-radius:6px;
+    border:1px solid #2E9E6B;
+  }
+  .booking-actions a:hover{ background:#E8F5E8; }
 </style>
 </head>
 <body>
+
+<!-- First-visit disclosure modal (EU AI Act, GDPR) -->
+<div id="disclaimerModal" class="modal-overlay hidden" role="dialog" aria-labelledby="disclaimerTitle" aria-modal="true">
+  <div class="modal">
+    <h2 id="disclaimerTitle">Before you start</h2>
+    <p><strong>🤖 You're about to interact with AI.</strong> This chat uses Anthropic's Claude API to generate replies. You're not talking to a person or to a real veterinarian.</p>
+    <p><strong>Not a substitute for veterinary care.</strong> Answers are based on a published services list and may contain errors. In an emergency, contact a vet directly.</p>
+    <p><strong>Student demonstration.</strong> "Meadow Vet Care" is fictional. This project is coursework — not a real clinic and not a commercial service.</p>
+    <p><strong>Data.</strong> Your typed questions are sent to Anthropic (USA) for processing. Your API key stays in this browser tab only. If you grant location permission it's used for a weather lookup and not stored. No cookies or analytics are set.</p>
+    <p style="font-size:11.5px; color: var(--ink-soft); margin-top:12px;">Full details in "Legal &amp; privacy" at the bottom of the page.</p>
+    <div class="modal-actions">
+      <button id="acceptDisclaimer" class="btn-primary">I understand — continue</button>
+    </div>
+  </div>
+</div>
 
 <div class="wrap">
 
@@ -320,8 +469,15 @@
     <div>
       <h1>Meadow Vet Care</h1>
       <p class="tagline">Ask about our services — answered live from our own booking sheet, in plain language.</p>
+      <a href="vet-chatbot-panel.html" style="font-size:12px; color:var(--teal); font-family:'IBM Plex Mono',monospace; text-decoration:none; margin-right:12px;">→ quick user panel</a>
+      <a href="market-research.html" style="font-size:12px; color:var(--teal); font-family:'IBM Plex Mono',monospace; text-decoration:none;">→ full market research (400 users)</a>
     </div>
   </header>
+
+  <div class="notice-bar" role="note">
+    <span>🤖 AI-generated · Not a substitute for a vet · Student demo — fictional clinic</span>
+    <button id="reopenDisclaimer" type="button">show notice</button>
+  </div>
 
   <div class="setup">
     <div class="setup-row">
@@ -335,6 +491,14 @@
         </svg>
       </div>
       <span class="pulse-wrap">
+        <span class="dot" id="holidayDot"></span>
+        <span id="holidayStatus">Loading Irish holidays…</span>
+      </span>
+      <span class="pulse-wrap">
+        <span class="dot" id="weatherDot"></span>
+        <span id="weatherStatus">Loading weather…</span>
+      </span>
+      <span class="pulse-wrap">
         <span class="dot" id="brainDot"></span>
         <span id="brainStatus">Brain not connected</span>
       </span>
@@ -346,7 +510,8 @@
         <input id="apiKeyInput" type="password" placeholder="Paste your Anthropic API key (sk-ant-...)">
         <select id="modelSelect">
           <option value="claude-haiku-4-5-20251001">Haiku 4.5 (fast/cheap)</option>
-          <option value="claude-sonnet-4-6">Sonnet 4.6</option>
+          <option value="claude-sonnet-5">Sonnet 5 (balanced)</option>
+          <option value="claude-opus-4-7">Opus 4.7 (most capable)</option>
         </select>
         <button id="saveKeyBtn">Connect</button>
       </div>
@@ -359,9 +524,10 @@
   <div class="chat-panel">
     <div class="chat-log" id="chatLog"></div>
     <div class="chips" id="chips">
-      <div class="chip" data-q="What dog services do you offer?">What dog services do you offer?</div>
-      <div class="chip" data-q="Are there any offers on microchipping?">Offers on microchipping?</div>
-      <div class="chip" data-q="Do you have telehealth services?">Telehealth services?</div>
+      <div class="chip" data-q="Book a general consultation for my dog Milo next Tuesday morning">📅 Book a consultation</div>
+      <div class="chip" data-q="My dog is bleeding badly from his paw, help!">🚨 Emergency</div>
+      <div class="chip" data-q="Are you open on St Patrick's Day?">Open on St Patrick's Day?</div>
+      <div class="chip" data-q="Is it too hot to walk my dog right now?">Too hot to walk my dog?</div>
     </div>
     <div class="input-row">
       <input id="userInput" type="text" placeholder="Ask Meadow Vet Care a question...">
@@ -370,20 +536,59 @@
   </div>
 
   <footer>
-    Front end: this chat page. Live data: fetched from the clinic's Google Sheet on load. LLM brain: Anthropic's Claude API, answering only from the sheet data provided as context — this is the MCP idea, giving an AI a live tool to work from.
+    Front end: this chat page. Live data: services CSV from GitHub, Irish bank holidays from Nager.Date, weather from Open-Meteo. LLM brain: Anthropic's Claude API, answering only from the context provided.
   </footer>
+
+  <details class="legal">
+    <summary>Legal &amp; privacy</summary>
+
+    <h4>AI transparency (EU AI Act, Article 50)</h4>
+    <p>This service uses an AI system (Anthropic's Claude API) to generate responses. You are interacting with AI, not a human. Output is generated automatically and may be inaccurate or incomplete.</p>
+
+    <h4>Not veterinary advice</h4>
+    <p>The chatbot provides general information based on a fictional clinic's published service list. It is not veterinary advice, diagnosis, or treatment, and it does not replace consultation with a licensed veterinarian. In an emergency involving your pet, contact a real vet or emergency veterinary service immediately.</p>
+
+    <h4>Educational demonstration</h4>
+    <p>"Meadow Vet Care" is a fictional clinic invented for a student project. It is not affiliated with any real veterinary practice. Services, prices and availability shown are illustrative only.</p>
+
+    <h4>Data processing (GDPR)</h4>
+    <p>This is a static web page (no backend server operated by us). What happens with your data:</p>
+    <ul>
+      <li><strong>Your typed questions</strong> are sent to Anthropic (USA) via the Claude API for the sole purpose of generating a response. Anthropic's default policy is not to train models on API inputs. See <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic's privacy policy</a>.</li>
+      <li><strong>Your Anthropic API key</strong> is held only in this browser tab's memory. It is not saved to disk, sent to any server we control, or persisted between sessions.</li>
+      <li><strong>Your location</strong> (if you allow the browser geolocation prompt) is used only to request current weather from Open-Meteo. It is not stored or shared with us. You can decline — the page falls back to Dublin.</li>
+      <li><strong>No cookies, no analytics, no tracking pixels</strong> are set by this page.</li>
+    </ul>
+
+    <h4>Third-party services this page contacts</h4>
+    <ul>
+      <li>Anthropic — <code>api.anthropic.com</code> (AI responses)</li>
+      <li>GitHub — <code>raw.githubusercontent.com</code> (services CSV)</li>
+      <li>Nager.Date — <code>date.nager.at</code> (Irish public holidays)</li>
+      <li>Open-Meteo — <code>api.open-meteo.com</code> (weather)</li>
+      <li>Google Fonts — <code>fonts.googleapis.com</code> (typography)</li>
+    </ul>
+
+    <h4>Your rights</h4>
+    <p>Because this page does not collect or store personal data on any server we operate, most GDPR data-subject rights (access, deletion, portability) do not apply here — there is nothing to access or delete. For data held by the third parties listed above, please contact them directly using their published privacy policies. If you believe your rights under GDPR have been breached you may lodge a complaint with the Irish Data Protection Commission (<a href="https://www.dataprotection.ie" target="_blank" rel="noopener">dataprotection.ie</a>).</p>
+
+    <h4>No warranty</h4>
+    <p>This demonstration is provided "as is", without warranty of any kind. Use at your own risk.</p>
+  </details>
 
 </div>
 
 <script>
-  const SHEET_ID = "1ySTj5qf6o_x8_sqgj8CR59kd2d9z1ftN2nq9kN7tJSk";
-  const SHEET_GID = "1277715587";
-  const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${SHEET_GID}`;
+  const CSV_URL = "https://raw.githubusercontent.com/Markdgee/vet_clinic_data/refs/heads/main/Meadow%20Vet%20Care%20%E2%80%94%20Services%20(Session%207%20MCP%20demo)%20-%20Untitled-2.csv";
 
   const sheetDot = document.getElementById('sheetDot');
   const sheetStatus = document.getElementById('sheetStatus');
   const brainDot = document.getElementById('brainDot');
   const brainStatus = document.getElementById('brainStatus');
+  const holidayDot = document.getElementById('holidayDot');
+  const holidayStatus = document.getElementById('holidayStatus');
+  const weatherDot = document.getElementById('weatherDot');
+  const weatherStatus = document.getElementById('weatherStatus');
   const chatLog = document.getElementById('chatLog');
   const userInput = document.getElementById('userInput');
   const sendBtn = document.getElementById('sendBtn');
@@ -391,6 +596,11 @@
   let sheetRows = [];      // array of row objects
   let sheetHeaders = [];
   let sheetRawCsv = "";
+  let holidaysText = "";   // formatted list of Irish public holidays
+  let weatherText = "";    // formatted current + upcoming weather snapshot
+  let userGeoPosition = null;    // populated by loadWeather if user grants geo
+  let conversationMessages = []; // full chat history for tool-use loop
+  let bookings = [];             // in-memory + localStorage-backed booking records
   let apiKey = null;
   let model = 'claude-haiku-4-5-20251001';
 
@@ -465,6 +675,104 @@
     }
   }
 
+  // ---------- Load Irish public holidays (Nager.Date, free, no key) ----------
+  async function loadHolidays(){
+    try {
+      const year = new Date().getFullYear();
+      const [thisYear, nextYear] = await Promise.all([
+        fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/IE`).then(r => r.json()),
+        fetch(`https://date.nager.at/api/v3/PublicHolidays/${year + 1}/IE`).then(r => r.json())
+      ]);
+      const all = [...thisYear, ...nextYear];
+      // Format each holiday as "YYYY-MM-DD (Weekday) — Name"
+      holidaysText = all.map(h => {
+        const d = new Date(h.date + 'T00:00:00');
+        const weekday = d.toLocaleDateString('en-IE', { weekday: 'long' });
+        return `${h.date} (${weekday}) — ${h.localName}`;
+      }).join('\n');
+      holidayDot.classList.add('live');
+      holidayStatus.textContent = `Irish bank holidays loaded (${all.length})`;
+    } catch(err){
+      holidayStatus.textContent = 'Could not load holidays';
+      addMessage(`Couldn't fetch Irish bank holidays: ${err.message}`, 'system-note');
+    }
+  }
+
+  // ---------- Load weather (Open-Meteo, free, no key) ----------
+  // Tries the browser's geolocation; falls back to Dublin.
+  const DUBLIN = { lat: 53.3498, lon: -6.2603, label: "Dublin" };
+
+  function weatherCodeToText(code){
+    // Compact mapping of WMO weather codes
+    const map = {
+      0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+      45: "Fog", 48: "Depositing rime fog",
+      51: "Light drizzle", 53: "Moderate drizzle", 55: "Dense drizzle",
+      56: "Light freezing drizzle", 57: "Dense freezing drizzle",
+      61: "Slight rain", 63: "Moderate rain", 65: "Heavy rain",
+      66: "Light freezing rain", 67: "Heavy freezing rain",
+      71: "Slight snow", 73: "Moderate snow", 75: "Heavy snow",
+      77: "Snow grains",
+      80: "Slight rain showers", 81: "Moderate rain showers", 82: "Violent rain showers",
+      85: "Slight snow showers", 86: "Heavy snow showers",
+      95: "Thunderstorm", 96: "Thunderstorm with slight hail", 99: "Thunderstorm with heavy hail"
+    };
+    return map[code] || `Weather code ${code}`;
+  }
+
+  function getUserPosition(){
+    return new Promise((resolve) => {
+      if(!navigator.geolocation){ resolve(null); return; }
+      navigator.geolocation.getCurrentPosition(
+        pos => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude, label: "your location" }),
+        () => resolve(null),
+        { timeout: 6000, maximumAge: 300000 }
+      );
+    });
+  }
+
+  async function loadWeather(){
+    try {
+      const userPos = await getUserPosition();
+      if(userPos) userGeoPosition = userPos;   // remember for emergency vet lookup
+      const loc = userPos || DUBLIN;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}` +
+        `&current=temperature_2m,apparent_temperature,relative_humidity_2m,uv_index,weather_code,wind_speed_10m` +
+        `&hourly=temperature_2m,apparent_temperature,uv_index,precipitation_probability` +
+        `&forecast_days=2&timezone=Europe/Dublin`;
+      const res = await fetch(url);
+      if(!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+
+      const c = data.current;
+      const nowLine = `Now (${loc.label}): ${c.temperature_2m}°C (feels like ${c.apparent_temperature}°C), ${weatherCodeToText(c.weather_code)}, humidity ${c.relative_humidity_2m}%, UV ${c.uv_index}, wind ${c.wind_speed_10m} km/h.`;
+
+      // Take the next 12 hourly slots after "now" for a compact forecast
+      const hourly = data.hourly;
+      const nowIso = c.time; // matches hourly.time entries
+      const startIdx = hourly.time.indexOf(nowIso);
+      const slice = (arr, s, n) => arr.slice(Math.max(0, s), Math.max(0, s) + n);
+      const hoursOut = 12;
+      const times = slice(hourly.time, startIdx, hoursOut);
+      const temps = slice(hourly.temperature_2m, startIdx, hoursOut);
+      const feels = slice(hourly.apparent_temperature, startIdx, hoursOut);
+      const uvs = slice(hourly.uv_index, startIdx, hoursOut);
+      const rain = slice(hourly.precipitation_probability, startIdx, hoursOut);
+
+      const forecastLines = times.map((t, i) => {
+        const hr = t.slice(11,16); // HH:MM
+        return `  ${hr} — ${temps[i]}°C (feels ${feels[i]}°C), UV ${uvs[i]}, rain ${rain[i]}%`;
+      }).join('\n');
+
+      weatherText = `${nowLine}\nNext 12 hours:\n${forecastLines}`;
+      weatherDot.classList.add('live');
+      weatherStatus.textContent = `Weather loaded (${loc.label})`;
+    } catch(err){
+      weatherStatus.textContent = 'Could not load weather';
+      addMessage(`Couldn't fetch weather: ${err.message}`, 'system-note');
+    }
+  }
+
   document.getElementById('saveKeyBtn').addEventListener('click', () => {
     const val = document.getElementById('apiKeyInput').value.trim();
     model = document.getElementById('modelSelect').value;
@@ -475,6 +783,239 @@
     addMessage('Brain connected. Ask a question below.', 'system-note');
   });
 
+  // ---------- Tool definitions (Anthropic tool use = MCP-style capability plug-ins) ----------
+  const clinicTools = [
+    {
+      name: "check_availability",
+      description: "Check whether a specific clinic service is available on a given date. Combines the service's weekly availability (e.g. 'Mon-Fri') with the Irish public-holiday calendar. Always call this before offering to book anything.",
+      input_schema: {
+        type: "object",
+        properties: {
+          service_id: { type: "string", description: "The service_id from the clinic data (e.g. 'MVC-001')." },
+          date: { type: "string", description: "Date in YYYY-MM-DD format." }
+        },
+        required: ["service_id", "date"]
+      }
+    },
+    {
+      name: "book_appointment",
+      description: "Create a confirmed appointment booking. ONLY call after: (1) the customer has chosen a specific service, (2) check_availability has returned available:true for that date, (3) the customer has given a preferred time, (4) you know the pet's name. Do not fabricate any of these.",
+      input_schema: {
+        type: "object",
+        properties: {
+          service_id: { type: "string" },
+          service_name: { type: "string" },
+          date: { type: "string", description: "YYYY-MM-DD" },
+          time: { type: "string", description: "24-hour clock, e.g. '10:00'" },
+          pet_name: { type: "string" },
+          owner_name: { type: "string", description: "Owner's first name if given; otherwise omit" }
+        },
+        required: ["service_id", "service_name", "date", "time", "pet_name"]
+      }
+    },
+    {
+      name: "find_emergency_vet",
+      description: "Find the nearest emergency veterinary services around the user's location using OpenStreetMap. Call this ONLY when the user describes a genuine urgent pet situation (severe bleeding, poisoning, choking, unconsciousness, hit by vehicle, seizure, difficulty breathing) OR explicitly asks for the nearest emergency vet. Always pair the result with a brief, calm first-aid tip relevant to the situation.",
+      input_schema: {
+        type: "object",
+        properties: {
+          radius_km: { type: "number", description: "Search radius in km (default 5, widen to 15 if nothing found)." }
+        },
+        required: []
+      }
+    }
+  ];
+
+  // ---------- Tool executors ----------
+  function toolCheckAvailability({ service_id, date }){
+    const service = sheetRows.find(r => r.service_id === service_id);
+    if(!service) return { available: false, error: `No service with id ${service_id}` };
+    const dateObj = new Date(date + 'T00:00:00');
+    if(isNaN(dateObj)) return { available: false, error: 'Invalid date format — use YYYY-MM-DD.' };
+    const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const dayShort = dayNames[dateObj.getDay()];
+    const readable = dateObj.toLocaleDateString('en-IE', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    // Bank-holiday check (holidaysText lines start with "YYYY-MM-DD")
+    const holidayLine = (holidaysText || '').split('\n').find(h => h.startsWith(date));
+    if(holidayLine){
+      return {
+        available: false, date: readable, service: service.service_name,
+        reason: `${date} is an Irish public holiday (${(holidayLine.split('—')[1] || '').trim() || 'bank holiday'}). The clinic is closed.`
+      };
+    }
+    // Parse availability like "Mon-Fri" or "Mon-Sat"
+    const avail = service.availability || '';
+    const range = avail.match(/(\w{3})-(\w{3})/);
+    let daysOpen = [];
+    if(range){
+      const s = dayNames.indexOf(range[1]);
+      const e = dayNames.indexOf(range[2]);
+      if(s !== -1 && e !== -1){ for(let i = s; i <= e; i++) daysOpen.push(dayNames[i]); }
+    }
+    const dayOpen = daysOpen.includes(dayShort);
+    return {
+      available: dayOpen,
+      date: readable,
+      service: service.service_name,
+      service_id,
+      availability_pattern: avail,
+      price_eur: service.price_eur,
+      duration_min: service.duration_min,
+      special_offer: service.special_offer || null,
+      reason: dayOpen ? 'Open for this service that day.' : `Service runs ${avail}; ${dayShort} is not covered.`
+    };
+  }
+
+  function toolBookAppointment(input){
+    const { service_id, service_name, date, time, pet_name, owner_name } = input;
+    const service = sheetRows.find(r => r.service_id === service_id);
+    const bookingId = 'MVC-BK-' + Math.random().toString(36).slice(2,8).toUpperCase();
+    const booking = {
+      bookingId, service_id, service_name, date, time, pet_name,
+      owner_name: owner_name || 'Guest',
+      price_eur: service?.price_eur,
+      duration_min: service?.duration_min || 30,
+      special_offer: service?.special_offer || null,
+      booked_at: new Date().toISOString()
+    };
+    bookings.push(booking);
+    try { localStorage.setItem('meadow-vet-bookings', JSON.stringify(bookings)); } catch(e){}
+    return { success: true, booking };
+  }
+
+  function haversineKm(lat1, lon1, lat2, lon2){
+    const toRad = d => d * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon/2)**2;
+    return 2 * 6371 * Math.asin(Math.sqrt(a));
+  }
+
+  async function toolFindEmergencyVet({ radius_km = 5 }){
+    const loc = userGeoPosition || DUBLIN;
+    const radiusM = Math.round((radius_km || 5) * 1000);
+    // Overpass query for anything tagged as veterinary within radius
+    const query = `[out:json][timeout:15];(node["amenity"="veterinary"](around:${radiusM},${loc.lat},${loc.lon});way["amenity"="veterinary"](around:${radiusM},${loc.lat},${loc.lon}););out center;`;
+    try{
+      const res = await fetch('https://overpass-api.de/api/interpreter', {
+        method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: query
+      });
+      if(!res.ok) throw new Error('Overpass HTTP ' + res.status);
+      const data = await res.json();
+      const vets = (data.elements || [])
+        .map(el => {
+          const vlat = el.lat || el.center?.lat;
+          const vlon = el.lon || el.center?.lon;
+          if(!vlat) return null;
+          const t = el.tags || {};
+          const address = [t['addr:housenumber'], t['addr:street'], t['addr:city'], t['addr:postcode']].filter(Boolean).join(' ');
+          return {
+            name: t.name || 'Veterinary service',
+            phone: t.phone || t['contact:phone'] || null,
+            address: address || null,
+            opening_hours: t.opening_hours || null,
+            website: t.website || t['contact:website'] || null,
+            lat: vlat, lon: vlon,
+            distance_km: Number(haversineKm(loc.lat, loc.lon, vlat, vlon).toFixed(1))
+          };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.distance_km - b.distance_km)
+        .slice(0, 5);
+      return { count: vets.length, user_location_label: loc.label, radius_km, vets };
+    } catch(err){
+      return {
+        count: 0,
+        error: `Emergency vet lookup failed: ${err.message}`,
+        fallback_info: "For a genuine emergency, call the ISPCA (1890 515 515), DSPCA (01 499 4700), or search 'emergency vet Dublin' immediately."
+      };
+    }
+  }
+
+  const toolExecutors = {
+    check_availability: toolCheckAvailability,
+    book_appointment: toolBookAppointment,
+    find_emergency_vet: toolFindEmergencyVet
+  };
+
+  // ---------- Card renderers ----------
+  function addToolStatus(name){
+    const label = ({
+      check_availability: 'checking availability…',
+      book_appointment:   'creating booking…',
+      find_emergency_vet: 'searching nearby emergency vets…'
+    })[name] || `calling ${name}…`;
+    const div = document.createElement('div');
+    div.className = 'msg tool-status';
+    div.textContent = label;
+    chatLog.appendChild(div);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function googleCalendarUrl(b){
+    const start = new Date(`${b.date}T${b.time}:00`);
+    const dur = (Number(b.duration_min) || 30) * 60 * 1000;
+    const end = new Date(start.getTime() + dur);
+    const fmt = d => d.toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: `Meadow Vet Care — ${b.service_name}`,
+      dates: `${fmt(start)}/${fmt(end)}`,
+      details: `Pet: ${b.pet_name}\nBooking ref: ${b.bookingId}`,
+      location: 'Meadow Vet Care, Dublin'
+    });
+    return `https://calendar.google.com/calendar/render?${params}`;
+  }
+
+  function escapeHtml(s){
+    return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function addBookingCard(b){
+    if(!b) return;
+    const div = document.createElement('div');
+    div.className = 'card-booking msg';
+    const priceStr = b.price_eur ? ` (€${(b.price_eur/100).toFixed(2)})` : '';
+    div.innerHTML = `
+      <h4>✅ Appointment confirmed</h4>
+      <div class="booking-row"><span class="label">Service</span><span>${escapeHtml(b.service_name)}${priceStr}</span></div>
+      <div class="booking-row"><span class="label">Date</span><span>${escapeHtml(b.date)} at ${escapeHtml(b.time)}</span></div>
+      <div class="booking-row"><span class="label">Pet</span><span>${escapeHtml(b.pet_name)}</span></div>
+      <div class="booking-row"><span class="label">Ref</span><span style="font-family:'IBM Plex Mono',monospace">${escapeHtml(b.bookingId)}</span></div>
+      <div class="booking-actions">
+        <a href="${googleCalendarUrl(b)}" target="_blank" rel="noopener">Add to Google Calendar</a>
+      </div>
+    `;
+    chatLog.appendChild(div);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function addEmergencyCard(res){
+    const div = document.createElement('div');
+    div.className = 'card-emergency msg';
+    if(!res.vets || res.vets.length === 0){
+      div.innerHTML = `<h4>🚨 Emergency options</h4>
+        <p style="margin:0;">${escapeHtml(res.error || 'No vets found within the search radius.')} ${escapeHtml(res.fallback_info || '')}</p>`;
+    } else {
+      div.innerHTML = `<h4>🚨 Nearest emergency vets (${res.count} within ${escapeHtml(String(res.radius_km))}km of ${escapeHtml(res.user_location_label || 'you')})</h4>` +
+        res.vets.map((v, i) => `
+          <div class="vet-item">
+            <div class="vet-name">${i+1}. ${escapeHtml(v.name)}</div>
+            ${v.address ? `<div class="vet-meta">${escapeHtml(v.address)}</div>` : ''}
+            ${v.opening_hours ? `<div class="vet-meta">Hours: ${escapeHtml(v.opening_hours)}</div>` : ''}
+            <div class="vet-meta">${escapeHtml(String(v.distance_km))} km away</div>
+            <div class="vet-actions">
+              ${v.phone ? `<a href="tel:${escapeHtml(v.phone.replace(/\s/g,''))}">📞 ${escapeHtml(v.phone)}</a>` : ''}
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${v.lat},${v.lon}" target="_blank" rel="noopener">🗺️ Directions</a>
+              ${v.website ? `<a href="${escapeHtml(v.website)}" target="_blank" rel="noopener">🌐 Website</a>` : ''}
+            </div>
+          </div>
+        `).join('');
+    }
+    chatLog.appendChild(div);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  // ---------- Ask brain (with tool-use loop) ----------
   async function askBrain(question){
     if(!apiKey){
       addMessage("The LLM brain isn't connected yet — paste an Anthropic API key above first.", 'bot');
@@ -485,41 +1026,109 @@
       return;
     }
 
-    const typingEl = addTyping();
+    conversationMessages.push({ role: 'user', content: question });
 
-    const systemPrompt = `You are the front-desk assistant for Meadow Vet Care, a modern Irish vet clinic (dogs, cats, rabbits, small mammals, birds) with 90+ services. Answer customer questions using ONLY the data below, which was just fetched live from the clinic's real booking sheet. If the answer isn't in the data, say so honestly rather than guessing. Keep answers short, warm, and practical.
+    const now = new Date();
+    const todayIso = now.toISOString().slice(0,10);
+    const todayLong = now.toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+    const systemPrompt = `You are the front-desk assistant for Meadow Vet Care, a modern Irish (Dublin-based) vet clinic (dogs, cats, rabbits, small mammals, birds). Answer using the data and tools below. Keep replies short, warm, and practical.
+
+TODAY IS: ${todayLong} (${todayIso}). Use this when interpreting "today", "tomorrow", "next Tuesday", etc.
+
+IRISH PUBLIC HOLIDAYS:
+${holidaysText || '(not loaded)'}
+
+The clinic is CLOSED on Irish public holidays. When asked about opening on a specific day, combine the holiday list with the service's availability column ("Mon-Fri" etc.).
+
+LIVE WEATHER:
+${weatherText || '(not loaded)'}
+
+For dog-walking safety, use apparent temperature: 20–25°C warm, 25–28°C hot, 28°C+ risky (esp. flat-faced/thick-coated breeds).
+
+TOOL USAGE RULES:
+- BOOKING: When the customer wants to book, find the right service_id from the CSV. Call check_availability(service_id, date) for the requested date. If available, ask for time preference and pet name if not already given, then call book_appointment(...). Never pretend a booking succeeded without calling the tool. Never make up a booking reference.
+- EMERGENCY: If the user describes an urgent situation (severe bleeding, poisoning, unconsciousness, seizure, hit by vehicle, choking, breathing trouble, ingesting toxic food like chocolate/xylitol/onion), IMMEDIATELY: (a) give one or two concrete calm first-aid steps, (b) call find_emergency_vet. Don't ask lots of triage questions first — act. Do NOT call find_emergency_vet for routine questions like "which vet should I use" — only for genuine urgency.
+- Do NOT call tools for chitchat, general questions, holiday questions, or weather questions.
 
 LIVE CLINIC DATA (CSV, columns: ${sheetHeaders.join(', ')}):
 ${sheetRawCsv.slice(0, 12000)}`;
 
-    try{
-      const response = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": apiKey,
-          "anthropic-version": "2023-06-01",
-          "anthropic-dangerous-direct-browser-access": "true"
-        },
-        body: JSON.stringify({
-          model: model,
-          max_tokens: 400,
-          system: systemPrompt,
-          messages: [{ role: "user", content: question }]
-        })
-      });
+    let typingEl = addTyping();
+    let safety = 0;
+    try {
+      while(safety++ < 6){
+        const response = await fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": apiKey,
+            "anthropic-version": "2023-06-01",
+            "anthropic-dangerous-direct-browser-access": "true"
+          },
+          body: JSON.stringify({
+            model: model,
+            max_tokens: 800,
+            system: systemPrompt,
+            tools: clinicTools,
+            messages: conversationMessages
+          })
+        });
+        const data = await response.json();
 
-      const data = await response.json();
-      typingEl.remove();
+        if(data.error){
+          if(typingEl){ typingEl.remove(); typingEl = null; }
+          addMessage(`API error: ${data.error.message}`, 'bot');
+          return;
+        }
 
-      if(data.error){
-        addMessage(`API error: ${data.error.message}`, 'bot');
-        return;
+        conversationMessages.push({ role: 'assistant', content: data.content });
+
+        // Render any text blocks first
+        const textBlocks = (data.content || []).filter(b => b.type === 'text');
+        if(textBlocks.length && typingEl){ typingEl.remove(); typingEl = null; }
+        for(const tb of textBlocks){
+          if(tb.text && tb.text.trim()) addMessage(tb.text, 'bot');
+        }
+
+        // Handle tool calls
+        const toolUses = (data.content || []).filter(b => b.type === 'tool_use');
+        if(toolUses.length === 0){
+          if(typingEl){ typingEl.remove(); typingEl = null; }
+          return;
+        }
+
+        const toolResults = [];
+        for(const tu of toolUses){
+          addToolStatus(tu.name);
+          try {
+            const executor = toolExecutors[tu.name];
+            const result = executor ? await executor(tu.input || {}) : { error: `Unknown tool ${tu.name}` };
+            // Render special UI for known result types
+            if(tu.name === 'find_emergency_vet') addEmergencyCard(result);
+            else if(tu.name === 'book_appointment' && result.success) addBookingCard(result.booking);
+            toolResults.push({
+              type: 'tool_result',
+              tool_use_id: tu.id,
+              content: JSON.stringify(result)
+            });
+          } catch(err){
+            toolResults.push({
+              type: 'tool_result',
+              tool_use_id: tu.id,
+              content: JSON.stringify({ error: err.message }),
+              is_error: true
+            });
+          }
+        }
+
+        conversationMessages.push({ role: 'user', content: toolResults });
+        typingEl = addTyping();  // show typing while Claude processes the tool results
       }
-      const textBlock = (data.content || []).find(b => b.type === 'text');
-      addMessage(textBlock ? textBlock.text : "No answer returned.", 'bot');
+      if(typingEl){ typingEl.remove(); typingEl = null; }
+      addMessage("Hit safety cap on tool loop — try rephrasing?", 'bot');
     } catch(err){
-      typingEl.remove();
+      if(typingEl){ typingEl.remove(); typingEl = null; }
       addMessage(`Something went wrong reaching the brain: ${err.message}`, 'bot');
     }
   }
@@ -542,7 +1151,36 @@ ${sheetRawCsv.slice(0, 12000)}`;
     });
   });
 
+  // ---------- Disclaimer modal (shown on first visit, remembered via localStorage) ----------
+  const disclaimerModal = document.getElementById('disclaimerModal');
+  const acceptBtn = document.getElementById('acceptDisclaimer');
+  const reopenBtn = document.getElementById('reopenDisclaimer');
+  const DISCLAIMER_KEY = 'meadow-vet-disclaimer-ack-v1';
+
+  function showModal(){ disclaimerModal.classList.remove('hidden'); }
+  function hideModal(){ disclaimerModal.classList.add('hidden'); }
+
+  try {
+    if(!localStorage.getItem(DISCLAIMER_KEY)) showModal();
+  } catch(e){
+    // localStorage blocked (e.g. private mode) — show once anyway
+    showModal();
+  }
+  acceptBtn.addEventListener('click', () => {
+    try { localStorage.setItem(DISCLAIMER_KEY, new Date().toISOString()); } catch(e){}
+    hideModal();
+  });
+  reopenBtn.addEventListener('click', showModal);
+
+  // Load persisted bookings from previous sessions
+  try {
+    const stored = localStorage.getItem('meadow-vet-bookings');
+    if(stored) bookings = JSON.parse(stored);
+  } catch(e){}
+
   loadSheet();
+  loadHolidays();
+  loadWeather();
 </script>
 
 </body>
