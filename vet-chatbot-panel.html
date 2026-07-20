@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meadow Vet Care — Virtual User Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-deep: #123B36;
+    --teal: #1F6F63;
+    --teal-soft: #DCEAE5;
+    --gold: #C99A3E;
+    --gold-soft: #F1DFB3;
+    --paper: #FBFAF6;
+    --ink: #1D2A28;
+    --ink-soft: #5B6864;
+    --coral: #E1614A;
+    --line: #D8D2C2;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background: var(--paper); color: var(--ink);
+    font-family:'Inter',sans-serif; min-height:100vh;
+  }
+  .wrap{ max-width:1200px; margin:0 auto; padding:32px 20px 60px; }
+
+  /* Header */
+  header{ display:flex; align-items:center; gap:16px; margin-bottom:22px; }
+  .mark{
+    width:52px; height:52px; border-radius:14px;
+    background: linear-gradient(160deg, var(--teal), var(--teal-deep));
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; box-shadow: 0 4px 14px rgba(18,59,54,0.25);
+  }
+  .mark svg{ width:30px; height:30px; }
+  h1{
+    font-family:'Fraunces',serif; font-weight:700; font-size:26px;
+    margin:0 0 2px; letter-spacing:-0.01em;
+  }
+  .tagline{ font-size:13px; color: var(--ink-soft); margin:0; }
+  .back-link{
+    font-size:12px; color: var(--teal); text-decoration:none;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .back-link:hover{ text-decoration:underline; }
+
+  /* Setup */
+  .setup{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; margin-bottom:20px;
+  }
+  .setup-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .pulse-wrap{
+    display:flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; color: var(--ink-soft);
+  }
+  .dot{ width:9px; height:9px; border-radius:50%; background:#C9463A; flex-shrink:0; }
+  .dot.live{
+    background:#2E9E6B;
+    animation: pulse-dot 1.6s infinite;
+  }
+  @keyframes pulse-dot{
+    0%{ box-shadow: 0 0 0 0 rgba(46,158,107,0.5); }
+    70%{ box-shadow: 0 0 0 7px rgba(46,158,107,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(46,158,107,0); }
+  }
+
+  .key-row{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .key-row input{
+    flex:1; min-width:200px; border:1px solid var(--line); border-radius:8px;
+    padding:9px 11px; font-family:'IBM Plex Mono',monospace; font-size:12.5px;
+  }
+  .key-row select, .key-row button{
+    border:none; border-radius:8px; padding:9px 14px;
+    font-family:'Inter',sans-serif; font-weight:600; font-size:12.5px; cursor:pointer;
+  }
+  .key-row select{ background: var(--teal-soft); color: var(--teal-deep); }
+  .key-row button{ background: var(--teal); color:#fff; }
+  .key-row button:hover{ background: var(--teal-deep); }
+  .key-row button:disabled{ opacity:0.5; cursor:not-allowed; }
+
+  /* Run panel button */
+  .run-row{
+    display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+    margin:24px 0 18px;
+  }
+  .run-btn{
+    background: var(--coral); color:#fff; border:none; border-radius:10px;
+    padding:12px 22px; font-weight:700; font-size:14px; cursor:pointer;
+    font-family:'Inter',sans-serif;
+  }
+  .run-btn:hover{ filter:brightness(1.05); }
+  .run-btn:disabled{ opacity:0.5; cursor:not-allowed; }
+  .run-note{
+    font-size:11.5px; color: var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  /* Personas grid */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap:16px;
+  }
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; display:flex; flex-direction:column; gap:10px;
+  }
+  .card-head{ display:flex; align-items:center; gap:10px; }
+  .avatar{
+    width:36px; height:36px; border-radius:50%;
+    background: var(--teal-soft); color: var(--teal-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; flex-shrink:0;
+  }
+  .persona-name{
+    font-family:'Fraunces',serif; font-weight:700; font-size:15px;
+    margin:0; line-height:1.2;
+  }
+  .persona-bio{
+    font-size:11.5px; color: var(--ink-soft); margin:0;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .qa{
+    border-top:1px solid var(--line); padding-top:10px; font-size:13px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .q{ color: var(--teal-deep); font-weight:600; line-height:1.4; }
+  .q::before{ content:"Q: "; color: var(--coral); }
+  .a{ color: var(--ink); line-height:1.5; background:var(--paper); padding:8px 10px; border-radius:8px; }
+  .a.pending{
+    color: var(--ink-soft); font-style:italic;
+  }
+  .a.pending::before{
+    content:""; display:inline-block; width:5px; height:5px;
+    border-radius:50%; background: var(--teal-deep); margin-right:4px;
+    animation: bounce 1.2s infinite ease-in-out;
+  }
+  @keyframes bounce{
+    0%,60%,100%{ transform: translateY(0); opacity:0.5;}
+    30%{ transform: translateY(-3px); opacity:1;}
+  }
+
+  /* Analysis */
+  .analysis{
+    margin-top:26px; background:#fff; border:1px solid var(--line);
+    border-left:4px solid var(--gold); border-radius:14px; padding:20px 22px;
+  }
+  .analysis h2{
+    font-family:'Fraunces',serif; font-weight:700; margin:0 0 12px;
+    font-size:20px; color: var(--teal-deep);
+  }
+  .analysis-body{
+    font-size:14px; line-height:1.65; color: var(--ink); white-space:pre-wrap;
+  }
+
+  .system-note{
+    padding:10px 14px; background: var(--gold-soft); color:#6B5320;
+    font-family:'IBM Plex Mono',monospace; font-size:12px;
+    border-radius:10px; margin:10px 0;
+  }
+
+  footer{
+    margin-top:22px; font-size:11.5px; color: var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace; line-height:1.6;
+  }
+
+  /* Disclaimer */
+  .modal-overlay{
+    position:fixed; inset:0; background: rgba(18,59,54,0.55);
+    display:flex; align-items:center; justify-content:center;
+    z-index:100; padding:20px;
+  }
+  .modal-overlay.hidden{ display:none; }
+  .modal{
+    background:#fff; border-radius:16px; max-width:560px; width:100%;
+    max-height:88vh; overflow-y:auto; padding:26px 28px;
+    box-shadow: 0 12px 40px rgba(18,59,54,0.35);
+  }
+  .modal h2{
+    font-family:'Fraunces',serif; font-weight:700; font-size:22px;
+    margin:0 0 12px; color: var(--teal-deep);
+  }
+  .modal p{ font-size:13px; line-height:1.55; color: var(--ink); margin:0 0 8px; }
+  .modal-actions{
+    display:flex; gap:10px; justify-content:flex-end;
+    margin-top:18px; padding-top:14px; border-top:1px solid var(--line);
+  }
+  .modal-actions button{
+    border:none; border-radius:10px; padding:10px 18px;
+    font-family:'Inter',sans-serif; font-weight:700; font-size:13.5px; cursor:pointer;
+    background: var(--teal); color:#fff;
+  }
+  .modal-actions button:hover{ background: var(--teal-deep); }
+
+  .notice-bar{
+    background: var(--gold-soft); border:1px solid #E7D19A; border-radius:10px;
+    padding:8px 12px; margin-bottom:14px; font-size:11.5px; color:#6B5320;
+    font-family:'IBM Plex Mono',monospace; display:flex; justify-content:space-between;
+    align-items:center; flex-wrap:wrap; gap:6px;
+  }
+  .notice-bar button{
+    background:none; border:none; color:#6B5320; text-decoration:underline;
+    cursor:pointer; font-family:inherit; font-size:inherit; padding:0;
+  }
+  details.legal{
+    margin-top:14px; font-size:11.5px; color: var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+  }
+  details.legal summary{ cursor:pointer; color: var(--teal); font-weight:600; }
+  details.legal summary::-webkit-details-marker{ display:none; }
+  details.legal h4{
+    font-family:'Inter',sans-serif; font-size:12.5px; color: var(--teal-deep); margin:14px 0 4px;
+  }
+  details.legal p, details.legal li{ font-size:11.5px; line-height:1.6; margin:0 0 6px; }
+  details.legal ul{ padding-left:16px; margin:4px 0 8px; }
+  details.legal a{ color: var(--teal); }
+</style>
+</head>
+<body>
+
+<div id="disclaimerModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2>Before you start</h2>
+    <p><strong>🤖 You're about to interact with AI.</strong> This tool uses Anthropic's Claude API to generate simulated customer personas AND to answer as the vet chatbot. All content on this page is AI-generated.</p>
+    <p><strong>Student demonstration.</strong> "Meadow Vet Care" is fictional. The personas are made up, not real people. This is coursework, not a real product.</p>
+    <p><strong>Data.</strong> Persona-generation prompts and vet-bot answers are sent to Anthropic (USA). Your API key stays in this browser tab only. If you grant location permission it's used for a weather lookup and not stored. No cookies or analytics.</p>
+    <p style="font-size:11.5px; color: var(--ink-soft); margin-top:12px;">Full details in "Legal &amp; privacy" at the bottom of the page.</p>
+    <div class="modal-actions">
+      <button id="acceptDisclaimer">I understand — continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="7" cy="7" r="2.3" fill="#DCEAE5"/>
+        <circle cx="12" cy="5" r="2.3" fill="#DCEAE5"/>
+        <circle cx="17" cy="7" r="2.3" fill="#DCEAE5"/>
+        <path d="M6 14c0-3 2.7-4.8 6-4.8s6 1.8 6 4.8-2.7 5.3-6 5.3-6-2.3-6-5.3z" fill="#DCEAE5"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Virtual User Panel</h1>
+      <p class="tagline">Simulated customers stress-testing the Meadow Vet Care bot to find what to build next.</p>
+      <a class="back-link" href="./">← back to the chatbot</a>
+    </div>
+  </header>
+
+  <div class="notice-bar" role="note">
+    <span>🤖 AI-generated content · Personas are fictional · Student demo</span>
+    <button id="reopenDisclaimer" type="button">show notice</button>
+  </div>
+
+  <div class="setup">
+    <div class="setup-row">
+      <div class="pulse-wrap">
+        <span class="dot" id="sheetDot"></span>
+        <span id="sheetStatus">Loading clinic data…</span>
+      </div>
+      <div class="pulse-wrap">
+        <span class="dot" id="holidayDot"></span>
+        <span id="holidayStatus">Loading Irish holidays…</span>
+      </div>
+      <div class="pulse-wrap">
+        <span class="dot" id="weatherDot"></span>
+        <span id="weatherStatus">Loading weather…</span>
+      </div>
+      <div class="pulse-wrap">
+        <span class="dot" id="brainDot"></span>
+        <span id="brainStatus">Brain not connected</span>
+      </div>
+    </div>
+
+    <div class="key-row">
+      <input id="apiKeyInput" type="password" placeholder="Paste your Anthropic API key (sk-ant-...)">
+      <select id="modelSelect">
+        <option value="claude-haiku-4-5-20251001">Haiku 4.5 (fast/cheap)</option>
+        <option value="claude-sonnet-5">Sonnet 5 (balanced)</option>
+        <option value="claude-opus-4-7">Opus 4.7 (most capable)</option>
+      </select>
+      <button id="saveKeyBtn">Connect</button>
+    </div>
+  </div>
+
+  <div class="run-row">
+    <button id="runBtn" class="run-btn" disabled>Generate 8-person panel</button>
+    <span class="run-note" id="runNote">Waiting for data + API key…</span>
+  </div>
+
+  <div id="grid" class="grid"></div>
+
+  <div id="analysis" class="analysis" style="display:none;">
+    <h2>🔎 Gap analysis &amp; recommended features</h2>
+    <div id="analysisBody" class="analysis-body"></div>
+  </div>
+
+  <footer>
+    Same live inputs as the main chatbot: clinic services CSV (GitHub), Irish bank holidays (Nager.Date), current weather (Open-Meteo). Each persona's questions are answered by the real bot using the same system prompt — then Claude reviews the whole transcript and suggests what's missing.
+  </footer>
+
+  <details class="legal">
+    <summary>Legal &amp; privacy</summary>
+
+    <h4>AI transparency (EU AI Act, Article 50)</h4>
+    <p>Every persona, question, answer and analysis shown on this page is generated by an AI system (Anthropic's Claude API). None of it comes from real users. Output may be inaccurate.</p>
+
+    <h4>Educational demonstration</h4>
+    <p>"Meadow Vet Care" is a fictional clinic invented for a student project. Any resemblance between the AI-generated personas and real people is coincidental. Not affiliated with any real veterinary practice.</p>
+
+    <h4>Data processing (GDPR)</h4>
+    <p>Static web page, no backend server operated by us. What happens with your data:</p>
+    <ul>
+      <li><strong>Prompts sent to Anthropic</strong> — persona generation, vet-bot answers, and gap analysis all go to the Claude API in the USA. See <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic's privacy policy</a>.</li>
+      <li><strong>Your API key</strong> is held only in this browser tab's memory. Not stored, not transmitted to us.</li>
+      <li><strong>Your location</strong> (if granted) is used only for the weather lookup — not stored, not shared with us.</li>
+      <li><strong>No cookies, no analytics, no tracking</strong> are set by this page.</li>
+    </ul>
+
+    <h4>Third-party services this page contacts</h4>
+    <ul>
+      <li>Anthropic — <code>api.anthropic.com</code></li>
+      <li>GitHub — <code>raw.githubusercontent.com</code></li>
+      <li>Nager.Date — <code>date.nager.at</code></li>
+      <li>Open-Meteo — <code>api.open-meteo.com</code></li>
+      <li>Google Fonts — <code>fonts.googleapis.com</code></li>
+    </ul>
+
+    <h4>Your rights</h4>
+    <p>Because this page does not collect or store personal data on any server we operate, most GDPR data-subject rights do not apply here. For data held by the third parties above, see their privacy policies. Complaints regarding GDPR can be lodged with the Irish Data Protection Commission (<a href="https://www.dataprotection.ie" target="_blank" rel="noopener">dataprotection.ie</a>).</p>
+
+    <h4>No warranty</h4>
+    <p>Provided "as is" for educational demonstration. Use at your own risk.</p>
+  </details>
+</div>
+
+<script>
+  // ---------- Same data sources as main page ----------
+  const CSV_URL = "https://raw.githubusercontent.com/Markdgee/vet_clinic_data/refs/heads/main/Meadow%20Vet%20Care%20%E2%80%94%20Services%20(Session%207%20MCP%20demo)%20-%20Untitled-2.csv";
+  const DUBLIN = { lat: 53.3498, lon: -6.2603, label: "Dublin" };
+
+  const sheetDot = document.getElementById('sheetDot');
+  const sheetStatus = document.getElementById('sheetStatus');
+  const holidayDot = document.getElementById('holidayDot');
+  const holidayStatus = document.getElementById('holidayStatus');
+  const weatherDot = document.getElementById('weatherDot');
+  const weatherStatus = document.getElementById('weatherStatus');
+  const brainDot = document.getElementById('brainDot');
+  const brainStatus = document.getElementById('brainStatus');
+  const runBtn = document.getElementById('runBtn');
+  const runNote = document.getElementById('runNote');
+  const grid = document.getElementById('grid');
+  const analysisEl = document.getElementById('analysis');
+  const analysisBody = document.getElementById('analysisBody');
+
+  let sheetHeaders = [], sheetRawCsv = "";
+  let holidaysText = "", weatherText = "";
+  let apiKey = null, model = 'claude-haiku-4-5-20251001';
+  let dataReady = false, keyReady = false;
+
+  // ---------- CSV parser ----------
+  function parseCSV(text){
+    const rows = [];
+    let row = [], field = '', inQ = false;
+    for(let i=0;i<text.length;i++){
+      const c = text[i];
+      if(inQ){
+        if(c === '"'){ if(text[i+1] === '"'){ field += '"'; i++; } else inQ = false; }
+        else field += c;
+      } else {
+        if(c === '"') inQ = true;
+        else if(c === ','){ row.push(field); field = ''; }
+        else if(c === '\n' || c === '\r'){
+          if(c === '\r' && text[i+1] === '\n') i++;
+          row.push(field); field = '';
+          if(row.some(f => f.trim() !== '')) rows.push(row);
+          row = [];
+        } else field += c;
+      }
+    }
+    if(field !== '' || row.length){ row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  // ---------- Weather code labels ----------
+  function weatherCodeToText(code){
+    const map = {0:"Clear",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Rime fog",
+      51:"Light drizzle",53:"Moderate drizzle",55:"Dense drizzle",61:"Slight rain",63:"Moderate rain",
+      65:"Heavy rain",71:"Slight snow",73:"Moderate snow",75:"Heavy snow",80:"Rain showers",
+      81:"Moderate showers",82:"Violent showers",95:"Thunderstorm"};
+    return map[code] || `Code ${code}`;
+  }
+
+  function getUserPosition(){
+    return new Promise(resolve => {
+      if(!navigator.geolocation){ resolve(null); return; }
+      navigator.geolocation.getCurrentPosition(
+        p => resolve({ lat: p.coords.latitude, lon: p.coords.longitude, label: "your location" }),
+        () => resolve(null),
+        { timeout: 6000, maximumAge: 300000 }
+      );
+    });
+  }
+
+  // ---------- Load functions (mirror main page) ----------
+  async function loadSheet(){
+    try{
+      const res = await fetch(CSV_URL);
+      if(!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const table = parseCSV(text);
+      sheetHeaders = table[0] || [];
+      sheetRawCsv = text;
+      sheetDot.classList.add('live');
+      sheetStatus.textContent = `Live data loaded (${table.length - 1} rows)`;
+    } catch(err){
+      sheetStatus.textContent = 'Could not load sheet';
+    }
+  }
+
+  async function loadHolidays(){
+    try{
+      const y = new Date().getFullYear();
+      const [a, b] = await Promise.all([
+        fetch(`https://date.nager.at/api/v3/PublicHolidays/${y}/IE`).then(r => r.json()),
+        fetch(`https://date.nager.at/api/v3/PublicHolidays/${y+1}/IE`).then(r => r.json())
+      ]);
+      const all = [...a, ...b];
+      holidaysText = all.map(h => {
+        const d = new Date(h.date + 'T00:00:00');
+        return `${h.date} (${d.toLocaleDateString('en-IE',{weekday:'long'})}) — ${h.localName}`;
+      }).join('\n');
+      holidayDot.classList.add('live');
+      holidayStatus.textContent = `Irish bank holidays loaded (${all.length})`;
+    } catch(err){
+      holidayStatus.textContent = 'Could not load holidays';
+    }
+  }
+
+  async function loadWeather(){
+    try{
+      const pos = await getUserPosition();
+      const loc = pos || DUBLIN;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}` +
+        `&current=temperature_2m,apparent_temperature,relative_humidity_2m,uv_index,weather_code,wind_speed_10m` +
+        `&hourly=temperature_2m,apparent_temperature,uv_index,precipitation_probability` +
+        `&forecast_days=2&timezone=Europe/Dublin`;
+      const data = await fetch(url).then(r => r.json());
+      const c = data.current;
+      const now = `Now (${loc.label}): ${c.temperature_2m}°C (feels ${c.apparent_temperature}°C), ${weatherCodeToText(c.weather_code)}, humidity ${c.relative_humidity_2m}%, UV ${c.uv_index}, wind ${c.wind_speed_10m} km/h.`;
+      const h = data.hourly;
+      const start = h.time.indexOf(c.time);
+      const lines = h.time.slice(start, start+12).map((t,i) =>
+        `  ${t.slice(11,16)} — ${h.temperature_2m[start+i]}°C (feels ${h.apparent_temperature[start+i]}°C), UV ${h.uv_index[start+i]}, rain ${h.precipitation_probability[start+i]}%`
+      ).join('\n');
+      weatherText = `${now}\nNext 12 hours:\n${lines}`;
+      weatherDot.classList.add('live');
+      weatherStatus.textContent = `Weather loaded (${loc.label})`;
+    } catch(err){
+      weatherStatus.textContent = 'Could not load weather';
+    }
+  }
+
+  // ---------- Anthropic API call ----------
+  async function callClaude({ system, messages, maxTokens = 1200 }){
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": apiKey,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify({ model, max_tokens: maxTokens, system, messages })
+    });
+    const data = await res.json();
+    if(data.error) throw new Error(data.error.message);
+    const textBlock = (data.content || []).find(b => b.type === 'text');
+    return textBlock ? textBlock.text : "";
+  }
+
+  // ---------- Build the vet-bot system prompt (same as main page) ----------
+  function buildVetBotSystemPrompt(){
+    const now = new Date();
+    const todayIso = now.toISOString().slice(0,10);
+    const todayLong = now.toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    return `You are the front-desk assistant for Meadow Vet Care, a modern Irish vet clinic (dogs, cats, rabbits, small mammals, birds) with 90+ services. Answer using ONLY the data below. If it isn't there, say so honestly. Keep answers short, warm, and practical.
+
+TODAY IS: ${todayLong} (${todayIso}).
+
+IRISH PUBLIC HOLIDAYS:
+${holidaysText || '(not loaded)'}
+
+The clinic is closed on Irish public holidays. Combine holiday check with each service's availability column (e.g. "Mon-Fri") when answering "are you open on X".
+
+LIVE WEATHER:
+${weatherText || '(not loaded)'}
+
+For dog-walking safety, use apparent temperature: 20–25°C warm, 25–28°C hot, 28°C+ risky (esp. flat-faced/thick-coated breeds). Flag UV 7+.
+
+LIVE CLINIC DATA (CSV, columns: ${sheetHeaders.join(', ')}):
+${sheetRawCsv.slice(0, 12000)}`;
+  }
+
+  // ---------- Generate personas + their questions ----------
+  async function generatePersonas(){
+    const system = "You design realistic customer personas for a modern Irish vet clinic serving dogs, cats, rabbits, small mammals, and birds. Return valid JSON only, no markdown, no commentary.";
+    const user = `Generate exactly 8 diverse fictional Irish vet-clinic customers. Vary: pet type, life stage (puppy/adult/senior), owner situation (first-time owner, farm, elderly, family with kids, student, expat), and concern (routine, urgent, cost-conscious, anxious, planning). For each, return:
+{
+  "emoji": one relevant emoji character,
+  "name": first name only,
+  "bio": one sentence, under 90 chars, describing them and their pet,
+  "questions": array of exactly 2 realistic front-desk questions they'd ask
+}
+
+Return a JSON object: { "personas": [ ...8 items... ] }. Questions should be phrased naturally, as they'd actually type them. Include some questions that push the bot's limits (multi-step reasoning, edge cases, things maybe not in the data).`;
+
+    const text = await callClaude({ system, messages: [{role:"user", content: user}], maxTokens: 2000 });
+    // Try to extract JSON even if wrapped in code fences
+    const cleaned = text.replace(/```json\s*|```/g, '').trim();
+    const parsed = JSON.parse(cleaned);
+    return parsed.personas;
+  }
+
+  // ---------- Ask the vet bot a single question ----------
+  async function askVetBot(question){
+    return await callClaude({
+      system: buildVetBotSystemPrompt(),
+      messages: [{ role: "user", content: question }],
+      maxTokens: 400
+    });
+  }
+
+  // ---------- Analyze the whole panel ----------
+  async function analyzePanel(transcript){
+    const system = "You are a product analyst reviewing a customer service chatbot's performance. Be direct and specific.";
+    const user = `Below are 16 Q&A pairs between simulated customers and a vet clinic front-desk chatbot. The bot currently has access to: a services CSV (name, category, species, price, duration, availability, offers), Irish public holidays, and current + hourly weather.
+
+Review the transcript and identify:
+1. Which questions the bot handled well.
+2. Which questions the bot handled poorly or couldn't answer.
+3. The 3–5 most valuable features/data sources to add next (be specific — e.g. "add opening hours per day", not "improve hours").
+4. Any quick wins (things fixable by tweaking the prompt, not adding data).
+
+Keep it under 350 words. Use short paragraphs, not bullets.
+
+TRANSCRIPT:
+${transcript}`;
+    return await callClaude({ system, messages: [{role:"user", content: user}], maxTokens: 900 });
+  }
+
+  // ---------- Render a persona card ----------
+  function renderPersonaCard(p, idx){
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="avatar">${p.emoji || '🐾'}</div>
+        <div>
+          <div class="persona-name">${p.name}</div>
+          <div class="persona-bio">${p.bio}</div>
+        </div>
+      </div>
+      ${p.questions.map((q, qi) => `
+        <div class="qa">
+          <div class="q">${q}</div>
+          <div class="a pending" id="a-${idx}-${qi}">answering…</div>
+        </div>
+      `).join('')}
+    `;
+    grid.appendChild(card);
+    return card;
+  }
+
+  // ---------- Main orchestration ----------
+  async function runPanel(){
+    runBtn.disabled = true;
+    grid.innerHTML = '';
+    analysisEl.style.display = 'none';
+    runNote.textContent = 'Generating personas…';
+
+    let personas;
+    try {
+      personas = await generatePersonas();
+    } catch(err){
+      runNote.textContent = `Persona generation failed: ${err.message}`;
+      runBtn.disabled = false;
+      return;
+    }
+
+    runNote.textContent = `Got ${personas.length} personas — asking their questions live…`;
+    personas.forEach((p, idx) => renderPersonaCard(p, idx));
+
+    // Fire all questions in parallel
+    const transcriptParts = [];
+    const tasks = [];
+    personas.forEach((p, idx) => {
+      p.questions.forEach((q, qi) => {
+        tasks.push((async () => {
+          try{
+            const answer = await askVetBot(q);
+            const el = document.getElementById(`a-${idx}-${qi}`);
+            el.classList.remove('pending');
+            el.textContent = answer;
+            transcriptParts.push(`[${p.name}] Q: ${q}\nA: ${answer}\n`);
+          } catch(err){
+            const el = document.getElementById(`a-${idx}-${qi}`);
+            el.classList.remove('pending');
+            el.textContent = `⚠ ${err.message}`;
+            transcriptParts.push(`[${p.name}] Q: ${q}\nA: [ERROR: ${err.message}]\n`);
+          }
+        })());
+      });
+    });
+    await Promise.all(tasks);
+
+    runNote.textContent = 'All questions answered — analyzing gaps…';
+    try {
+      const analysis = await analyzePanel(transcriptParts.join('\n'));
+      analysisBody.textContent = analysis;
+      analysisEl.style.display = 'block';
+      runNote.textContent = 'Done ✓';
+    } catch(err){
+      runNote.textContent = `Analysis failed: ${err.message}`;
+    }
+    runBtn.disabled = false;
+  }
+
+  // ---------- Wire up ----------
+  document.getElementById('saveKeyBtn').addEventListener('click', () => {
+    const val = document.getElementById('apiKeyInput').value.trim();
+    model = document.getElementById('modelSelect').value;
+    if(!val) return;
+    apiKey = val;
+    keyReady = true;
+    brainDot.classList.add('live');
+    brainStatus.textContent = 'Brain connected';
+    checkReady();
+  });
+
+  function checkReady(){
+    // Sheet is essential; weather/holidays are best-effort
+    const sheetOk = sheetDot.classList.contains('live');
+    if(sheetOk && keyReady){
+      runBtn.disabled = false;
+      runNote.textContent = 'Ready to generate.';
+    } else if(!sheetOk){
+      runNote.textContent = 'Waiting for clinic data…';
+    } else {
+      runNote.textContent = 'Paste your API key above to enable.';
+    }
+  }
+
+  runBtn.addEventListener('click', runPanel);
+
+  // ---------- Disclaimer modal ----------
+  const disclaimerModal = document.getElementById('disclaimerModal');
+  const DISCLAIMER_KEY = 'meadow-vet-panel-disclaimer-ack-v1';
+  function showModal(){ disclaimerModal.classList.remove('hidden'); }
+  function hideModal(){ disclaimerModal.classList.add('hidden'); }
+  try { if(!localStorage.getItem(DISCLAIMER_KEY)) showModal(); } catch(e){ showModal(); }
+  document.getElementById('acceptDisclaimer').addEventListener('click', () => {
+    try { localStorage.setItem(DISCLAIMER_KEY, new Date().toISOString()); } catch(e){}
+    hideModal();
+  });
+  document.getElementById('reopenDisclaimer').addEventListener('click', showModal);
+
+  // Kick off all data loads
+  Promise.all([loadSheet(), loadHolidays(), loadWeather()]).then(checkReady);
+</script>
+
+</body>
+</html>
